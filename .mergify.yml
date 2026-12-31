@@ -4,4 +4,8 @@ merge_protections:
   - name: go
     if: true
     success_conditions:
-      - label = go
+      - or:
+          - label = go
+          - and:
+              - label = cond
+              - "#changes-requested-reviews-by = 0"
